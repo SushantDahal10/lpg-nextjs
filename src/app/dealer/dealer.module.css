@@ -1,0 +1,580 @@
+.dealerContainer {
+  display: flex;
+  height: 100vh;
+  background-color: #f9fafb;
+}
+
+.sidebar {
+  width: 240px;
+  background: #1e293b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.navList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navItem {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.navItem:hover {
+  background-color: #334155;
+}
+
+.active {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.mainContent {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: white;
+  padding: 15px 25px;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 500;
+}
+
+.pageContent {
+  flex-grow: 1;
+  padding: 25px;
+  overflow-y: auto;
+}
+.dashboardContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pageTitle {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.statCard {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.statCard h2 {
+  font-size: 1.1rem;
+  color: #6b7280;
+  margin-bottom: 5px;
+}
+
+.statCard p {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.recentSection {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+/* === DELIVER BOYS PAGE === */
+.deliverBoysContainer {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.topSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.addButton {
+  background-color: #3b82f6;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.addButton:hover {
+  background-color: #2563eb;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px;
+  text-align: left;
+}
+
+.table th {
+  background-color: #f9fafb;
+  color: #374151;
+  font-weight: 600;
+}
+
+.statusActive {
+  color: green;
+  font-weight: 500;
+}
+
+.statusInactive {
+  color: red;
+  font-weight: 500;
+}
+
+.editBtn,
+.deleteBtn {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.editBtn {
+  background-color: #facc15;
+}
+
+.deleteBtn {
+  background-color: #ef4444;
+  color: white;
+}
+
+/* === MODAL === */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modalContent form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modalContent input,
+.modalContent select {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.saveBtn {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancelBtn {
+  background-color: #9ca3af;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* === ORDERS PAGE === */
+.ordersContainer {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.assignSelect,
+.statusDropdown {
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Status badge styles */
+.statusBadge {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+}
+
+.pending {
+  background-color: #facc15; /* Yellow */
+}
+
+.ontheway {
+  background-color: #3b82f6; /* Blue */
+}
+
+.delivered {
+  background-color: #16a34a; /* Green */
+}
+
+/* Smooth hover for table rows */
+.table tbody tr:hover {
+  background-color: #f9fafb;
+  transition: 0.2s;
+}
+/* === PROFILE PAGE === */
+.profileContainer {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.profileCard {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.profileLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 250px;
+  text-align: center;
+  border-right: 1px solid #e5e7eb;
+  padding-right: 20px;
+}
+
+.profileAvatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  margin-bottom: 10px;
+}
+
+.profileRight {
+  flex: 1;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.formGroup label {
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #374151;
+}
+
+.formGroup input,
+.formGroup textarea {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #f9fafb;
+}
+
+.formGroup textarea {
+  resize: none;
+  height: 80px;
+}
+
+.profileActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.editProfileBtn {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.saveBtn {
+  background-color: #16a34a;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cancelBtn {
+  background-color: #9ca3af;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.editProfileBtn:hover,
+.saveBtn:hover,
+.cancelBtn:hover {
+  opacity: 0.9;
+}
+.dealerBody {
+  margin: 0;
+}
+
+/* Toggle Button (Hamburger) */
+.menuBtn {
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  display: none;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -250px;
+    top: 0;
+    height: 100vh;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .mainContent {
+    flex: 1;
+    margin-left: 0;
+  }
+
+  .menuBtn {
+    display: block;
+    color: #1e3a8a;
+  }
+}
+/* === BODY RESET === */
+.dealerBody {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9fafb;
+}
+
+/* === MAIN LAYOUT === */
+.dealerContainer {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #1e3a8a, #3b82f6);
+  color: white;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: left 0.3s ease;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.navMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.navMenu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s, padding-left 0.3s;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.navMenu a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  padding-left: 18px;
+}
+
+.active {
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+}
+
+/* Logout Button */
+.logoutBtn {
+  background: #ef4444;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.logoutBtn:hover {
+  background: #dc2626;
+}
+
+/* === MAIN CONTENT === */
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.header {
+  background: white;
+  padding: 20px 30px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+}
+
+.headerTitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* PAGE CONTENT */
+.pageContent {
+  padding: 30px;
+  background-color: #f9fafb;
+  flex: 1;
+}
+
+/* === HAMBURGER BUTTON === */
+.menuBtn {
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  display: none;
+  color: #1e3a8a;
+}
+
+/* === RESPONSIVE SIDEBAR FOR MOBILE === */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -250px;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .mainContent {
+    flex: 1;
+    margin-left: 0;
+  }
+
+  .menuBtn {
+    display: block;
+  }
+}
+
+/* === OPTIONAL: SMOOTH TRANSITIONS === */
+.sidebar,
+.mainContent,
+.header {
+  transition: all 0.3s ease;
+}
