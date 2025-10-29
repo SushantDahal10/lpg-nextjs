@@ -1,85 +1,74 @@
 'use client'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { api } from '../../../utils/api' // placeholder for future backend
 
 export default function LoginPage() {
   const router = useRouter()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleLogin = async () => {
-    setLoading(true)
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value })
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
     setError('')
+    setLoading(true)
 
     try {
-      // Placeholder for API call
-      // const res = await api.loginUser({ email, password })
-      // if (res.success) { ... }
+      const res = await fetch('/api/user/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json()
 
-      // Temporary mock behavior
-      if (!email || !password) {
-        throw new Error('Please fill all fields')
+      if (res.ok) {
+        // Save token in localStorage or cookie
+        localStorage.setItem('token', data.token)
+        router.push('user/dashboard') // redirect after login
+      } else {
+        setError(data.error || 'Login failed')
       }
-
-      // Redirect to user dashboard after login
-      router.push('/user/dashboard')
     } catch (err) {
-      setError(err.message || 'Login failed')
+      setError('Something went wrong')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-blue-50 to-blue-100 px-4">
-      <div className="bg-white p-10 rounded-2xl shadow-xl w-full max-w-md">
-        <h2 className="text-3xl font-bold text-blue-600 mb-6 text-center">User Login</h2>
-
-        {error && (
-          <p className="bg-red-100 text-red-700 p-2 rounded mb-4 text-center">
-            {error}
-          </p>
-        )}
-
-        <div className="flex flex-col gap-4">
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-
-          <button
-            onClick={handleLogin}
-            disabled={loading}
-            className="bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold shadow-md transition disabled:opacity-50"
-          >
-            {loading ? 'Logging in...' : 'Login'}
-          </button>
-        </div>
-
-        <p className="mt-6 text-center text-gray-600">
-          Don’t have an account?{' '}
-          <span
-            onClick={() => router.push('/auth/register')}
-            className="text-blue-600 hover:underline cursor-pointer"
-          >
-            Register here
-          </span>
-        </p>
-      </div>
+    <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow-md">
+      <h2 className="text-2xl font-semibold mb-6 text-center">Login</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={handleChange}
+          className="w-full p-2 border rounded"
+          required
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          value={form.password}
+          onChange={handleChange}
+          className="w-full p-2 border rounded"
+          required
+        />
+        <button
+          type="submit"
+          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+        >
+          {loading ? 'Logging in...' : 'Login'}
+        </button>
+      </form>
+      {error && <p className="mt-4 text-center text-red-600">{error}</p>}
     </div>
   )
 }

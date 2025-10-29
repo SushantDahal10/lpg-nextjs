@@ -1,107 +1,202 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { api } from '../../../utils/api' // placeholder for future backend
 
-export default function RegisterPage() {
+export default function Register() {
   const router = useRouter()
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const [form, setForm] = useState({ full_name: '', email: '', password: '', phone: '' })
+  const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
 
-  const handleRegister = async () => {
-    setError('')
-    if (!name || !email || !password || !confirmPassword) {
-      setError('Please fill all fields')
-      return
+  // OTP states
+  const [otpSent, setOtpSent] = useState(false)
+  const [otpVerified, setOtpVerified] = useState(false)
+  const [otp, setOtp] = useState('')
+  const [timer, setTimer] = useState(0)
+
+  // Timer countdown
+  useEffect(() => {
+    let interval
+    if (otpSent && timer > 0) {
+      interval = setInterval(() => setTimer(prev => prev - 1), 1000)
     }
+    return () => clearInterval(interval)
+  }, [otpSent, timer])
 
-    if (password !== confirmPassword) {
-      setError('Passwords do not match')
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+
+  const sendOTP = async () => {
+    if (!form.email) {
+      setMessage('Please enter your email')
       return
     }
 
     setLoading(true)
     try {
-      // Placeholder for backend API call
-      // const res = await api.registerUser({ name, email, password })
-      // if(res.success) router.push('/auth/login')
+      const res = await fetch('/api/user/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: form.email }),
+      })
+      const data = await res.json()
+      if (!res.ok) setMessage(data.error)
+      else {
+        setMessage('OTP sent! Check your email.')
+        setOtpSent(true)
+        setTimer(60) // start 60s timer
+      }
+    } catch {
+      setMessage('Failed to send OTP')
+    } finally {
+      setLoading(false)
+    }
+  }
 
-      // Temporary mock
-      router.push('/auth/login')
-    } catch (err) {
-      setError(err.message || 'Registration failed')
+  const verifyOTP = async () => {
+    if (!otp) {
+      setMessage('Please enter OTP')
+      return
+    }
+
+    setLoading(true)
+    try {
+      const res = await fetch('/api/user/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: form.email, otp }),
+      })
+      const data = await res.json()
+      if (!res.ok) setMessage(data.error)
+      else {
+        setMessage('OTP verified! You can now complete registration.')
+        setOtpVerified(true)
+      }
+    } catch {
+      setMessage('OTP verification failed')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!otpVerified) {
+      setMessage('Please verify your email first')
+      return
+    }
+
+    if (!form.full_name || !form.password || !form.phone) {
+      setMessage('Please fill all fields')
+      return
+    }
+
+    setLoading(true)
+    try {
+      const res = await fetch('/api/user/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json()
+      if (!res.ok) setMessage(data.error)
+      else {
+        setMessage(data.message)
+        router.push('/auth/login')
+      }
+    } catch {
+      setMessage('Something went wrong')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-blue-50 to-blue-100 px-4">
-      <div className="bg-white p-10 rounded-2xl shadow-xl w-full max-w-md">
-        <h2 className="text-3xl font-bold text-blue-600 mb-6 text-center">User Registration</h2>
+    <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow-md">
+      <h2 className="text-2xl font-semibold mb-6 text-center">Create Account</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <input
+          type="text"
+          name="full_name"
+          placeholder="Full Name"
+          value={form.full_name}
+          onChange={handleChange}
+          className="w-full p-2 border rounded"
+          required
+        />
 
-        {error && (
-          <p className="bg-red-100 text-red-700 p-2 rounded mb-4 text-center">
-            {error}
-          </p>
-        )}
-
-        <div className="flex flex-col gap-4">
-          <input
-            type="text"
-            placeholder="Full Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-
+        {/* Email + OTP button */}
+        <div className="flex gap-2">
           <input
             type="email"
+            name="email"
             placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+            value={form.email}
+            onChange={handleChange}
+            className="flex-1 p-2 border rounded"
+            required
+            disabled={otpVerified} // lock email after verification
           />
-
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-
-          <input
-            type="password"
-            placeholder="Confirm Password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            className="p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-
           <button
-            onClick={handleRegister}
-            disabled={loading}
-            className="bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold shadow-md transition disabled:opacity-50"
+            type="button"
+            onClick={sendOTP}
+            disabled={loading || (otpSent && timer > 0)}
+            className="px-4 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50"
           >
-            {loading ? 'Registering...' : 'Register'}
+            {otpSent ? (timer > 0 ? `Resend (${timer}s)` : 'Resend OTP') : 'Send OTP'}
           </button>
         </div>
 
-        <p className="mt-6 text-center text-gray-600">
-          Already have an account?{' '}
-          <span
-            onClick={() => router.push('/auth/login')}
-            className="text-blue-600 hover:underline cursor-pointer"
-          >
-            Login here
-          </span>
-        </p>
-      </div>
+        {/* OTP input + verify button */}
+        {otpSent && !otpVerified && (
+          <div className="flex gap-2">
+            <input
+              type="text"
+              name="otp"
+              placeholder="Enter OTP"
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              className="flex-1 p-2 border rounded"
+            />
+            <button
+              type="button"
+              onClick={verifyOTP}
+              disabled={loading}
+              className="px-4 bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-50"
+            >
+              Verify
+            </button>
+          </div>
+        )}
+
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Phone Number"
+          value={form.phone}
+          onChange={handleChange}
+          className="w-full p-2 border rounded"
+          required
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          value={form.password}
+          onChange={handleChange}
+          className="w-full p-2 border rounded"
+          required
+        />
+
+        <button
+          type="submit"
+          disabled={loading || !otpVerified}
+          className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 disabled:opacity-50"
+        >
+          {loading ? 'Registering...' : 'Register'}
+        </button>
+      </form>
+
+      {message && <p className="mt-4 text-center text-sm text-gray-600">{message}</p>}
     </div>
   )
 }
